@@ -47,6 +47,13 @@ test("CSP hash matches the inline import map byte for byte", async () => {
   assert.ok(htmlSrc.includes(`'sha256-${hash}'`), "CSP hash out of date — see README Develop");
 });
 
+test("README CSP-hash recipe hashes LF bytes like the CSP test does", () => {
+  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+  const line = readme.split(/\r?\n/).find((l) => l.includes("createHash('sha256')"));
+  assert.ok(line, "README recipe present");
+  assert.ok(line.includes(".replace(/\\r\\n/g,'\\n')"), "README recipe must strip CRLF before hashing");
+});
+
 test("service worker precaches every shipped app module", () => {
   const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
   const appDir = new URL("../app/", import.meta.url);

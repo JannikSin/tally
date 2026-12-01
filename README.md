@@ -35,7 +35,7 @@ If you edit the inline import map in `index.html`, recompute its CSP hash
 (byte-exact) and paste it into the CSP meta tag:
 
 ```
-node -e "const f=require('fs').readFileSync('index.html','utf8');const m=f.match(/<script type=\"importmap\">([\s\S]*?)<\/script>/);console.log('sha256-'+require('crypto').createHash('sha256').update(m[1]).digest('base64'))"
+node -e "const f=require('fs').readFileSync('index.html','utf8');const m=f.match(/<script type=\"importmap\">([\s\S]*?)<\/script>/);console.log('sha256-'+require('crypto').createHash('sha256').update(m[1].replace(/\r\n/g,'\n')).digest('base64'))"
 ```
 
 Scoring logic lives in `app/games/*.rules.js` (pure, dependency-free, tested);
