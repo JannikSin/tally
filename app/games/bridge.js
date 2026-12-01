@@ -40,7 +40,7 @@ function Pad({ state }) {
           <div style="text-align:center;font-weight:600;color:var(--chalk-dim);padding-bottom:6px">
             ${state.teams[i]}${state.vul[i] ? html`<span class="warn" style="font-weight:700"> · VUL</span>` : null}
           </div>
-          <div style="min-height:70px">
+          <div style="min-height:70px;display:flex;flex-direction:column-reverse">
             ${state.aboveLog[i].map((e) => html`<div class="num" style="text-align:right;font-size:15px">${e.pts}</div>`)}
           </div>
         </div>`,
