@@ -27,7 +27,7 @@ export function reduce(state, action) {
     const east = action.keepEast ? state.east : (state.east + 1) % state.players.length;
     return {
       state: { ...state, east, round: state.round + 1 },
-      line: `Draw — ${action.keepEast ? `${state.players[state.east]} keeps the deal` : "deal passes"}`,
+      line: `Draw: ${action.keepEast ? `${state.players[state.east]} keeps the deal` : "deal passes"}`,
     };
   }
   if (action.type !== "round") return { state, line: null };

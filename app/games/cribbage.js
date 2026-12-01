@@ -38,7 +38,7 @@ export function Setup({ onStart, roster, history }) {
         const players = Array.from({ length: lanes }, (_, i) => names[i]?.trim() || (count === 4 ? `Team ${i + 1}` : `Player ${i + 1}`));
         onStart({ players });
       }}
-    >Start — first to 121</button>
+    >Start: first to 121</button>
     ${history.length
       ? html`<div class="card" style="margin-top:12px"><h2>Past games</h2>
           ${history.slice(-5).reverse().map((h) => html`<p class="hint-line">${h.line}</p>`)}

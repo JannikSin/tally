@@ -406,6 +406,12 @@ test("mahjong draw advances or keeps the deal without payments", () => {
   assert.match(r.line, /deal passes/);
 });
 
+test("mahjong draw log line is written without an em dash", () => {
+  const s = mah.init({ players: ["P1", "P2", "P3", "P4"] });
+  const r = mah.reduce(s, { type: "draw", keepEast: true });
+  assert.equal(r.line, "Draw: P1 keeps the deal");
+});
+
 // ---------- rook ----------
 import * as rook from "../app/games/rook.rules.js";
 

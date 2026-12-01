@@ -121,10 +121,10 @@ export function Play({ state, log, dispatch, onDone }) {
       <div class="row" style="margin-top:10px">
         <button type="button" class="ghost grow" style="font-size:13px"
           onClick=${() => { dispatch({ type: "draw", keepEast: true }); }}
-        >Draw — East keeps deal</button>
+        >Draw: East keeps deal</button>
         <button type="button" class="ghost grow" style="font-size:13px"
           onClick=${() => { dispatch({ type: "draw", keepEast: false }); }}
-        >Draw — pass the deal</button>
+        >Draw: pass the deal</button>
       </div>
     </div>
     <div class="card"><h2>Hands</h2><${LogList} lines=${log} /></div>

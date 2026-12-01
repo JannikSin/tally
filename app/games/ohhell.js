@@ -111,9 +111,9 @@ export function Play({ state, log, dispatch, onRematch, onDone }) {
           <p class="hint-line">
             ${bidPhase
               ? hooked
-                ? html`<span class="warn">Bids total ${entrySum} — the dealer can't make it come out even.</span>`
+                ? html`<span class="warn">Bids total ${entrySum}, so the dealer can't make it come out even.</span>`
                 : evenBids
-                  ? html`<span class="warn">Bids come out even — someone has to miss.</span>`
+                  ? html`<span class="warn">Bids come out even: someone has to miss.</span>`
                   : `Bids total ${entrySum} of ${cards}.`
               : `Tricks total ${entrySum}; must equal ${cards}.`}
           </p>
@@ -127,7 +127,7 @@ export function Play({ state, log, dispatch, onRematch, onDone }) {
           >${bidPhase ? "Lock bids" : "Score round"}</button>
           <button type="button" class="ghost" style="width:100%;margin-top:6px;font-size:13px"
             onClick=${() => dispatch({ type: "skip" })}
-          >Misdeal — throw this hand in</button>
+          >Misdeal, throw this hand in</button>
         </div>`}
     <div class="card"><h2>Rounds</h2><${LogList} lines=${log} /></div>
   </div>`;

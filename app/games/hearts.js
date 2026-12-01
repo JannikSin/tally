@@ -194,7 +194,7 @@ export function Play({ state, dispatch, onRematch, onDone, onUndo, canUndo }) {
           <button
             type="button" class="ghost" style="width:100%;margin-top:6px;font-size:13px"
             onClick=${() => { dispatch({ type: "misdeal" }); clear(); }}
-          >Misdeal — throw this hand in</button>
+          >Misdeal, throw this hand in</button>
         </div>`}
   </div>`;
 }

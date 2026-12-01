@@ -10,8 +10,8 @@ const LEASTER_RULES = [
   { value: "fewest", label: "Fewest points, tie = push" },
   { value: "trick", label: "Fewest points, first trick breaks tie" },
   { value: "jackOfDiamonds", label: "Jack of diamonds takes it" },
-  { value: "doubler", label: "No leaster — redeal, next hand doubles" },
-  { value: "forcedPick", label: "Forced pick — dealer must pick, no leasters" },
+  { value: "doubler", label: "No leaster: redeal, next hand doubles" },
+  { value: "forcedPick", label: "Forced pick: dealer must pick, no leasters" },
 ];
 
 export function Setup({ onStart, roster, history }) {

@@ -30,7 +30,7 @@ export function Setup({ onStart, history }) {
       class="primary"
       style="width:100%"
       onClick=${() => onStart({ teams: teams.map((t) => t.trim() || "Team"), target: 10, players: [] })}
-    >Start — first to 10</button>
+    >Start: first to 10</button>
     ${history.length
       ? html`<div class="card" style="margin-top:12px"><h2>Past games</h2>
           ${history.slice(-5).reverse().map((h) => html`<p class="hint-line">${h.line}</p>`)}

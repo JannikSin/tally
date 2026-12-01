@@ -16,7 +16,7 @@ export function Setup({ onStart, roster, history }) {
     <button
       type="button" class="primary" style="width:100%"
       onClick=${() => onStart({ players: [names[0]?.trim() || "Player 1", names[1]?.trim() || "Player 2"] })}
-    >Start — first to 100</button>
+    >Start: first to 100</button>
     ${history.length
       ? html`<div class="card" style="margin-top:12px"><h2>Past games</h2>
           ${history.slice(-5).reverse().map((h) => html`<p class="hint-line">${h.line}</p>`)}
@@ -95,7 +95,7 @@ export function Play({ state, log, dispatch, onRematch, onDone }) {
           >Score hand${points != null ? ` · +${points + rules.KINDS.find((k) => k.key === kind).bonus}` : ""}</button>
           <button type="button" class="ghost" style="width:100%;margin-top:6px;font-size:13px"
             onClick=${() => dispatch({ type: "wall" })}
-          >Wall — stock ran out, no score</button>
+          >Wall: stock ran out, no score</button>
         </div>`}
     <div class="card"><h2>Hands</h2><${LogList} lines=${log} /></div>
   </div>`;
