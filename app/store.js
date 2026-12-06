@@ -68,6 +68,7 @@ export const store = {
     s.state = state;
     if (line != null) s.log.push(line);
     save();
+    globalThis.Usage?.event("hand-recorded"); // a count for usage.js: no score, no names
   },
 
   canUndo(gameId) {
@@ -87,6 +88,7 @@ export const store = {
   // result (optional) is the structured outcome from rules.summary().result:
   // { participants, winner, stats } — the raw material for lifetime rivalries.
   end(gameId, line, result) {
+    globalThis.Usage?.event("game-finished");
     if (line) {
       const entry = { date: Date.now(), line };
       if (result && typeof result === "object") entry.result = result;

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/rules.test.mjs",
+    "test": "node --test tests/rules.test.mjs tests/usage.test.mjs",
     "icons": "node tools/make-icons.mjs",
     "board": "node tools/bake-board.mjs"
   }
