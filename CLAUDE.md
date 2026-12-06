@@ -23,8 +23,12 @@ this principle.
 - **CSP is pinned.** The only inline script is the import map, hash-pinned in the CSP meta
   tag. If the import map changes byte-for-byte, recompute the sha256 (see tools/ note in
   README). Never resolve a CSP failure with `unsafe-inline`.
-- **Zero network calls at runtime** beyond same-origin fetches. No analytics, no beacons,
-  ever.
+- **Zero network calls at runtime** beyond same-origin fetches, with two named exceptions that
+  both go to David's private Worker and nowhere else: the improvements button (`suggest.js`) and
+  the usage counter (`usage.js`). Amended by David's yes, 12/5/2026 9:51 pm: every app tracks
+  usage, and nothing tracked ever leaves his private store or is released to the public.
+  `usage.js` sends counts and fixed control labels only (`data-usage`, `data-text="off"`): never a
+  player name, a score or typed text. No third-party analytics, no beacons, ever.
 - **`vendor/` upgrade ritual**: update file, update `vendor/VERSIONS.md`, bump `CACHE` in
   `sw.js` — all three or none.
 - No trademark branding: "Rook" is a plain generic game label (chess-rook glyph), no bird

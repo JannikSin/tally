@@ -19,7 +19,7 @@ export function Setup({ onStart, history }) {
         </div>`,
       )}
     </div>
-    <button type="button" class="primary" style="width:100%"
+    <button data-usage="start-game" type="button" class="primary" style="width:100%"
       onClick=${() => onStart({ teams: teams.map((t) => t.trim() || "Side"), players: [] })}
     >Start rubber</button>
     ${history.length
@@ -96,28 +96,28 @@ export function Play({ state, log, dispatch, onRematch, onDone }) {
           <h2>Contract by ${state.teams[declarer]} (tap the scoreboard to switch)</h2>
           <div class="btngrid c4" style="margin-top:10px">
             ${[1, 2, 3, 4, 5, 6, 7].map(
-              (l) => html`<button type="button" class=${l === level ? "primary" : ""} onClick=${() => setLevel(l)}>${l}</button>`,
+              (l) => html`<button data-usage="bid-level" type="button" class=${l === level ? "primary" : ""} onClick=${() => setLevel(l)}>${l}</button>`,
             )}
           </div>
           <div class="btngrid c6" style="margin-top:8px">
             ${rules.STRAINS.map(
-              (st) => html`<button type="button" class=${st === strain ? "primary" : ""}
+              (st) => html`<button data-usage="bid-strain" type="button" class=${st === strain ? "primary" : ""}
                 style=${st === "H" || st === "D" ? "color:#ff8f7a" : ""}
                 onClick=${() => setStrain(st)}>${rules.STRAIN_LABEL[st]}</button>`,
             )}
-            <button type="button" class=${dbl > 0 ? "primary" : ""} onClick=${() => setDbl((dbl + 1) % 3)}>
+            <button data-usage="bid-double" type="button" class=${dbl > 0 ? "primary" : ""} onClick=${() => setDbl((dbl + 1) % 3)}>
               ${dbl === 2 ? "××" : dbl === 1 ? "×" : "no dbl"}
             </button>
           </div>
           ${ready
             ? html`<h2 style="margin-top:14px">Result</h2>
                 <div class="btngrid c4">
-                  ${Array.from({ length: overMax + 1 }, (_, i) => html`<button type="button" class="primary"
+                  ${Array.from({ length: overMax + 1 }, (_, i) => html`<button data-usage="contract-made" type="button" class="primary"
                     onClick=${() => { dispatch({ type: "contract", declarer, level, strain, dbl, tricks: i }); reset(); }}
                   >${i === 0 ? "Made =" : `+${i}`}</button>`)}
                 </div>
                 <div class="btngrid c4" style="margin-top:8px">
-                  ${Array.from({ length: downMax }, (_, i) => html`<button type="button"
+                  ${Array.from({ length: downMax }, (_, i) => html`<button data-usage="contract-down" type="button"
                     style="border-color:color-mix(in srgb, var(--loss) 55%, var(--line))"
                     onClick=${() => { dispatch({ type: "contract", declarer, level, strain, dbl, tricks: -(i + 1) }); reset(); }}
                   ><span class="neg">down ${i + 1}</span></button>`)}
@@ -127,7 +127,7 @@ export function Play({ state, log, dispatch, onRematch, onDone }) {
           <div class="btngrid c4">
             ${[0, 1].map((side) =>
               [["h4", 100], ["h5", 150]].map(
-                ([kind, pts]) => html`<button type="button" onClick=${() => dispatch({ type: "honors", side, kind })}>
+                ([kind, pts]) => html`<button data-usage="honors" type="button" onClick=${() => dispatch({ type: "honors", side, kind })}>
                   <div style="font-size:12.5px;color:var(--chalk-dim)">${state.teams[side]}</div>
                   <div style="font-weight:600">+${pts}</div>
                 </button>`,
@@ -136,7 +136,7 @@ export function Play({ state, log, dispatch, onRematch, onDone }) {
           </div>
           <p class="hint-line">Four trump honors in one hand = 100; all five, or four aces at NT = 150.</p>
           <div class="row" style="margin-top:10px">
-            <button
+            <button data-usage="abandon-rubber"
               type="button"
               class=${confirmAbandon ? "primary" : "ghost"}
               style="width:100%;font-size:13px"

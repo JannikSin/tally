@@ -16,7 +16,7 @@ export function BigScore({ entries, onPick }) {
         <div class=${"val bump" + (typeof e.pts === "number" && e.pts < 0 ? " neg" : "")} key=${e.pts}>${e.pts}</div>
         <div class="sub">${e.sub || ""}</div>`;
       return onPick
-        ? html`<button type="button" class=${cls} onClick=${() => onPick(i)}>${body}</button>`
+        ? html`<button type="button" data-usage="score-side" class=${cls} onClick=${() => onPick(i)}>${body}</button>`
         : html`<div class=${cls}>${body}</div>`;
     })}
   </div>`;
@@ -36,7 +36,7 @@ export function ScoreBand({ cells, onPick, signed = false }) {
         <div class="nm" style=${c.tint ? `color:${c.tint}` : ""}>${c.who}</div>
         <div class=${tot} key=${c.pts} style=${c.tint ? `color:${c.tint}` : ""}>${signed && typeof c.pts === "number" && c.pts > 0 ? "+" + c.pts : c.pts}</div>`;
       return onPick
-        ? html`<button type="button" class=${cls} onClick=${() => onPick(i)}>${body}</button>`
+        ? html`<button type="button" data-usage="score-cell" class=${cls} onClick=${() => onPick(i)}>${body}</button>`
         : html`<div class=${cls}>${body}</div>`;
     })}
   </div>`;
@@ -62,6 +62,7 @@ export function Seg({ options, value, onChange }) {
     ${options.map(
       (o) => html`<button
         type="button"
+        data-usage="option"
         class=${o.value === value ? "on" : ""}
         onClick=${() => onChange(o.value)}
       >${o.label}</button>`,
@@ -73,9 +74,9 @@ export function Stepper({ label, value, min, max, step = 1, onChange }) {
   return html`<div class="row" style="justify-content:space-between">
     <span>${label}</span>
     <div class="row">
-      <button type="button" disabled=${value <= min} onClick=${() => onChange(value - step)}>−</button>
+      <button type="button" data-usage="step-down" disabled=${value <= min} onClick=${() => onChange(value - step)}>−</button>
       <span class="num" style="min-width:2.2em;text-align:center;font-size:18px">${value}</span>
-      <button type="button" disabled=${value >= max} onClick=${() => onChange(value + step)}>+</button>
+      <button type="button" data-usage="step-up" disabled=${value >= max} onClick=${() => onChange(value + step)}>+</button>
     </div>
   </div>`;
 }
@@ -102,6 +103,7 @@ export function PlayerNames({ count, names, onChange, roster, labels }) {
           ${unused.slice(0, 8).map(
             (r) => html`<button
               type="button"
+              data-usage="roster-pick"
               class="ghost"
               style="border:1px dashed var(--line);min-height:34px;padding:4px 10px;font-size:14px"
               onClick=${() => {
@@ -149,8 +151,8 @@ export function OverBanner({ line, onRematch, onDone }) {
     <${Confetti} />
     <div class="big">${line}</div>
     <div class="row" style="margin-top:12px;justify-content:center">
-      <button type="button" onClick=${onRematch}>Rematch</button>
-      <button type="button" class="primary" onClick=${onDone}>Finish</button>
+      <button type="button" data-usage="rematch" onClick=${onRematch}>Rematch</button>
+      <button type="button" data-usage="finish" class="primary" onClick=${onDone}>Finish</button>
     </div>
   </div>`;
 }

@@ -35,10 +35,10 @@ export function Setup({ onStart, roster, history }) {
       <h2>House rules</h2>
       <p class="hint-line">If everyone passes (leaster):</p>
       <div class="row wrap" style="margin-top:8px">
-        ${LEASTER_RULES.map((o) => html`<button type="button" class=${leasterRule === o.value ? "primary" : ""} style="min-height:40px;padding:6px 12px;font-size:14px" onClick=${() => setLeasterRule(o.value)}>${o.label}</button>`)}
+        ${LEASTER_RULES.map((o) => html`<button data-usage="leaster-rule" type="button" class=${leasterRule === o.value ? "primary" : ""} style="min-height:40px;padding:6px 12px;font-size:14px" onClick=${() => setLeasterRule(o.value)}>${o.label}</button>`)}
       </div>
     </div>
-    <button
+    <button data-usage="start-game"
       type="button" class="primary" style="width:100%"
       onClick=${() => onStart({ players: Array.from({ length: count }, (_, i) => names[i]?.trim() || `Player ${i + 1}`), leasterRule })}
     >Start session</button>
@@ -164,8 +164,8 @@ export function Play({ state, dispatch, onDone, onUndo, canUndo }) {
             </div>
             ${!sits
               ? html`
-                  <button type="button" class="tapL" aria-label=${`${p}: picker`} onClick=${() => tapPicker(i)}></button>
-                  <button type="button" class="tapR" aria-label=${`${p}: partner`} onClick=${() => tapPartner(i)}></button>`
+                  <button data-usage="pick-picker" type="button" class="tapL" aria-label=${`${p}: picker`} onClick=${() => tapPicker(i)}></button>
+                  <button data-usage="pick-partner" type="button" class="tapR" aria-label=${`${p}: partner`} onClick=${() => tapPartner(i)}></button>`
               : null}
           </div>`;
         })}
@@ -180,16 +180,16 @@ export function Play({ state, dispatch, onDone, onUndo, canUndo }) {
     <div class="card">
       ${pendingDouble > 1 ? html`<p class="hint-line" style="color:var(--brass)">Redeal doubler active: this hand pays ×${pendingDouble} extra.</p>` : null}
       <div class="btngrid c2">
-        <button type="button" style=${toggle} class=${won === true ? "primary" : ""}
+        <button data-usage="won" type="button" style=${toggle} class=${won === true ? "primary" : ""}
           onClick=${() => { setWon(won === true ? null : true); setLeaster(false); }}>Won</button>
-        <button type="button" style=${toggle} class=${won === false ? "primary" : ""}
+        <button data-usage="lost" type="button" style=${toggle} class=${won === false ? "primary" : ""}
           onClick=${() => { setWon(won === false ? null : false); setLeaster(false); }}><span class=${won === false ? "" : "neg"}>Lost</span></button>
-        <button type="button" style=${toggle} class=${mod === "schneider" ? "primary" : ""}
+        <button data-usage="no-schneider" type="button" style=${toggle} class=${mod === "schneider" ? "primary" : ""}
           onClick=${() => { setMod(mod === "schneider" ? null : "schneider"); setLeaster(false); }}>No schneider</button>
-        <button type="button" style=${toggle} class=${mod === "trick" ? "primary" : ""}
+        <button data-usage="no-trick" type="button" style=${toggle} class=${mod === "trick" ? "primary" : ""}
           onClick=${() => { setMod(mod === "trick" ? null : "trick"); setLeaster(false); }}>No trick</button>
         ${leasterRule !== "forcedPick"
-          ? html`<button type="button" style=${toggle} class=${leaster ? "primary" : ""}
+          ? html`<button data-usage="leaster" type="button" style=${toggle} class=${leaster ? "primary" : ""}
               onClick=${() => {
                 if (leasterRule === "doubler") { dispatch({ type: "redeal" }); clearSel(); return; }
                 const next = !leaster;
@@ -197,23 +197,23 @@ export function Play({ state, dispatch, onDone, onUndo, canUndo }) {
                 if (next) { setWon(null); setMod(null); }
               }}>${leasterRule === "doubler" ? "Redeal ×2" : "Leaster"}</button>`
           : null}
-        <button type="button" style=${toggle} class=${double > 1 ? "primary" : ""}
+        <button data-usage="double" type="button" style=${toggle} class=${double > 1 ? "primary" : ""}
           onClick=${() => setDouble(double === 1 ? 2 : double === 2 ? 4 : double === 4 ? 6 : 1)}
         >Double${double > 1 ? ` ×${double}` : ""}</button>
       </div>
       ${leaster && leasterRule === "fewest"
-        ? html`<button type="button" class="ghost" style="width:100%;margin-top:8px;font-size:13px"
+        ? html`<button data-usage="tie" type="button" class="ghost" style="width:100%;margin-top:8px;font-size:13px"
             onClick=${() => { dispatch({ type: "leaster", active, noWinner: true }); clearSel(); }}
           >Tie, no score</button>`
         : null}
       <div class="row" style="margin-top:12px">
-        <button type="button" class="ghost" style="font-size:13px;min-height:44px"
+        <button data-usage="undo-hand" type="button" class="ghost" style="font-size:13px;min-height:44px"
           disabled=${!canUndo && picker == null && partner == null && won == null && mod == null && !leaster && double === 1}
           onClick=${undo}>↺ Undo</button>
-        <button type="button" class="primary grow" disabled=${!canScore} onClick=${scoreHand}>Score hand</button>
+        <button data-usage="score-hand" type="button" class="primary grow" disabled=${!canScore} onClick=${scoreHand}>Score hand</button>
       </div>
     </div>
-    <button type="button" class=${confirmDone ? "primary" : ""} style="width:100%"
+    <button data-usage="finish-session" type="button" class=${confirmDone ? "primary" : ""} style="width:100%"
       onClick=${() => {
         if (confirmDone) onDone(); // ends the session: same two-tap guard as the shell's ✕
         else { setConfirmDone(true); setTimeout(() => setConfirmDone(false), 3500); }

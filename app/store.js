@@ -57,6 +57,7 @@ export const store = {
   start(gameId, config, state) {
     db.games[gameId] = { config, state, log: [], undo: [], started: Date.now() };
     save();
+    globalThis.Usage?.event("game-started"); // a count for usage.js: which game is the screen name, never who plays
   },
 
   // apply a pre-reduced result: new state + display line (line may be null)

@@ -36,12 +36,12 @@ export function Setup({ onStart, history }) {
       <h2 style="margin-top:12px">Points in the deck</h2>
       <div class="btngrid c2">
         ${rules.DECKS.map(
-          (d) => html`<button type="button" class=${deck === d.value ? "primary" : ""} onClick=${() => setDeck(d.value)}>${d.label}</button>`,
+          (d) => html`<button data-usage="deck" type="button" class=${deck === d.value ? "primary" : ""} onClick=${() => setDeck(d.value)}>${d.label}</button>`,
         )}
       </div>
       <p class="hint-line">Count the last-trick bonus and 1s into "counters captured" like any other points.</p>
     </div>
-    <button
+    <button data-usage="start-game"
       type="button" class="primary" style="width:100%"
       onClick=${() => onStart({ teams: teams.map((t) => t.trim() || "Team"), target, deck, players: [] })}
     >Start</button>
@@ -106,7 +106,7 @@ export function Play({ state, dispatch, onRematch, onDone }) {
             </div>
             ${sum.done
               ? null
-              : html`<button type="button" class="tapL" style="width:100%" aria-label=${`${state.teams[i]}: took the bid`} onClick=${() => setBidTeam(i)}></button>`}
+              : html`<button data-usage="took-bid" type="button" class="tapL" style="width:100%" aria-label=${`${state.teams[i]}: took the bid`} onClick=${() => setBidTeam(i)}></button>`}
           </div>`;
         })}
       </div>
@@ -122,7 +122,7 @@ export function Play({ state, dispatch, onRematch, onDone }) {
           <h2 style="margin-top:12px">Trump color</h2>
           <div class="btngrid c4">
             ${rules.COLORS.map(
-              (c) => html`<button type="button" class=${color === c ? "primary" : ""} onClick=${() => setColor(color === c ? null : c)}>
+              (c) => html`<button data-usage="trump-color" type="button" class=${color === c ? "primary" : ""} onClick=${() => setColor(color === c ? null : c)}>
                 <${Dot} color=${c} /> ${c}
               </button>`,
             )}
@@ -133,7 +133,7 @@ export function Play({ state, dispatch, onRematch, onDone }) {
           <div style="margin-top:12px">
             <${Stepper} label="Counters buried in the nest" value=${buried} min=${0} max=${75} step=${5} onChange=${setBuried} />
           </div>
-          <button
+          <button data-usage="score-hand"
             type="button" class="primary" style="width:100%;margin-top:12px"
             disabled=${color == null}
             onClick=${score}

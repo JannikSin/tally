@@ -31,7 +31,7 @@ export function Setup({ onStart, roster, history }) {
       </div>
       ${count === 4 ? html`<p class="hint-line">Four-handed plays as two teams, one peg lane each.</p>` : null}
     </div>
-    <button
+    <button data-usage="start-game"
       type="button" class="primary" style="width:100%"
       onClick=${() => {
         const lanes = count === 4 ? 2 : count;
@@ -123,20 +123,20 @@ export function Play({ state, log, dispatch, onRematch, onDone }) {
           <h2 style="color:${LANE_COLORS[who]}">Peg for ${state.players[who]}</h2>
           <div class="btngrid c6">
             ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(
-              (n) => html`<button type="button" onClick=${() => peg(n)}>+${n}</button>`,
+              (n) => html`<button data-usage="peg" type="button" onClick=${() => peg(n)}>+${n}</button>`,
             )}
           </div>
           <div class="row" style="margin-top:8px">
-            <button type="button" class="ghost grow" onClick=${() => setMore(!more)}>${more ? "Fewer" : "13–29…"}</button>
+            <button data-usage="peg-more" type="button" class="ghost grow" onClick=${() => setMore(!more)}>${more ? "Fewer" : "13–29…"}</button>
           </div>
           ${more
             ? html`<div class="btngrid c6" style="margin-top:8px">
                 ${Array.from({ length: 17 }, (_, i) => i + 13).map(
-                  (n) => html`<button type="button" onClick=${() => peg(n)}>+${n}</button>`,
+                  (n) => html`<button data-usage="peg" type="button" onClick=${() => peg(n)}>+${n}</button>`,
                 )}
               </div>`
             : null}
-          <button type="button" class="ghost" style="width:100%;margin-top:8px;font-size:13px" onClick=${() => peg(0)}>
+          <button data-usage="peg-nothing" type="button" class="ghost" style="width:100%;margin-top:8px;font-size:13px" onClick=${() => peg(0)}>
             Counted, nothing scored (+0)
           </button>
         </div>`

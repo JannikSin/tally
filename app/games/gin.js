@@ -13,7 +13,7 @@ export function Setup({ onStart, roster, history }) {
       <h2>Players</h2>
       <${PlayerNames} count=${2} names=${names} onChange=${setNames} roster=${roster} />
     </div>
-    <button
+    <button data-usage="start-game"
       type="button" class="primary" style="width:100%"
       onClick=${() => onStart({ players: [names[0]?.trim() || "Player 1", names[1]?.trim() || "Player 2"] })}
     >Start: first to 100</button>
@@ -63,7 +63,7 @@ export function Play({ state, log, dispatch, onRematch, onDone }) {
           <h2 style="margin-top:12px">How?</h2>
           <div class="btngrid c2">
             ${rules.KINDS.map(
-              (k) => html`<button type="button" class=${kind === k.key ? "primary" : ""} onClick=${() => setKind(k.key)}>
+              (k) => html`<button data-usage="hand-kind" type="button" class=${kind === k.key ? "primary" : ""} onClick=${() => setKind(k.key)}>
                 <div style="font-weight:600">${k.label}</div>
                 <div style="font-size:12px;color:var(--chalk-dim)">${k.desc}</div>
               </button>`,
@@ -75,25 +75,25 @@ export function Play({ state, log, dispatch, onRematch, onDone }) {
           <h2 style="margin-top:12px">${kind === "gin" || kind === "biggin" ? "Their deadwood" : "Deadwood difference"}</h2>
           <div class="btngrid c6">
             ${Array.from({ length: 30 }, (_, i) => i).map(
-              (n) => html`<button type="button" class=${points === n ? "primary" : ""} onClick=${() => setPoints(n)}>${n}</button>`,
+              (n) => html`<button data-usage="points" type="button" class=${points === n ? "primary" : ""} onClick=${() => setPoints(n)}>${n}</button>`,
             )}
           </div>
-          <button type="button" class="ghost" style="width:100%;margin-top:8px" onClick=${() => setMorePoints(!morePoints)}>
+          <button data-usage="points-more" type="button" class="ghost" style="width:100%;margin-top:8px" onClick=${() => setMorePoints(!morePoints)}>
             ${morePoints ? "Fewer" : "30–100…"}
           </button>
           ${morePoints
             ? html`<div class="btngrid c6" style="margin-top:8px">
                 ${Array.from({ length: 71 }, (_, i) => i + 30).map(
-                  (n) => html`<button type="button" class=${points === n ? "primary" : ""} onClick=${() => { setPoints(n); setMorePoints(false); }}>${n}</button>`,
+                  (n) => html`<button data-usage="points" type="button" class=${points === n ? "primary" : ""} onClick=${() => { setPoints(n); setMorePoints(false); }}>${n}</button>`,
                 )}
               </div>`
             : null}
-          <button
+          <button data-usage="score-hand"
             type="button" class="primary" style="width:100%;margin-top:12px"
             disabled=${points == null}
             onClick=${() => { dispatch({ type: "hand", winner, kind, points }); setPoints(null); setKind("knock"); }}
           >Score hand${points != null ? ` · +${points + rules.KINDS.find((k) => k.key === kind).bonus}` : ""}</button>
-          <button type="button" class="ghost" style="width:100%;margin-top:6px;font-size:13px"
+          <button data-usage="wall" type="button" class="ghost" style="width:100%;margin-top:6px;font-size:13px"
             onClick=${() => dispatch({ type: "wall" })}
           >Wall: stock ran out, no score</button>
         </div>`}

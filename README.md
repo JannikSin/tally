@@ -15,7 +15,7 @@ Nine games, each with its own purpose-built scoring surface:
 - **Mahjong** — variant-agnostic settling with East rotation
 
 No build step: vanilla [Preact](https://preactjs.com) + [htm](https://github.com/developit/htm), vendored.
-No server, no accounts, no analytics. Scores live in `localStorage` on the device;
+No server, no accounts, no third-party analytics (the owner's copy counts opens and button presses to his own private store: labels and counts only, never a name or a score). Scores live in `localStorage` on the device;
 Settings has copy/paste backup and restore.
 
 ## Install on a phone

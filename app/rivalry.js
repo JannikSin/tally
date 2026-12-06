@@ -73,7 +73,7 @@ export function Rivalries({ gameMeta }) {
   const matchups = aggregate(store.historyAll(), gameMeta);
   return html`<div class="fade-in">
     <div class="topbar">
-      <a href="#" class="iconlink" aria-label="Back">‹</a>
+      <a href="#" data-usage="back" class="iconlink" aria-label="Back">‹</a>
       <h1>Rivalries</h1>
     </div>
     <div class="screen">

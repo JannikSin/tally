@@ -30,7 +30,7 @@ function Home() {
     <header class="home-head">
       <div class="row">
         <h1 class="grow">Tally</h1>
-        <a href="#settings" class="iconlink" aria-label="Settings">⛭</a>
+        <a href="#settings" data-usage="settings" class="iconlink" aria-label="Settings">⛭</a>
       </div>
       <p>Deal the cards. This keeps the score.</p>
     </header>
@@ -43,7 +43,7 @@ function Home() {
         if (s) {
           try { sum = g.rules.summary(s.state); } catch { sum = { done: false, line: "" }; }
         }
-        return html`<button class="tile" onClick=${() => (location.hash = g.meta.id)}>
+        return html`<button class="tile" data-usage=${"game:" + g.meta.id} onClick=${() => (location.hash = g.meta.id)}>
           <span class="glyph" style=${g.meta.tint ? `color:var(--${g.meta.tint});font-weight:700` : ""}>${g.meta.glyph}</span>
           <span class="name">${g.meta.name}</span>
           ${s
@@ -52,7 +52,7 @@ function Home() {
             : html`<span class="hint">${g.meta.hint}</span>`}
         </button>`;
       })}
-      <button class="tile" style="grid-column:1/3;min-height:74px;flex-direction:row;align-items:center" onClick=${() => (location.hash = "rivalries")}>
+      <button class="tile" data-usage="rivalries" style="grid-column:1/3;min-height:74px;flex-direction:row;align-items:center" onClick=${() => (location.hash = "rivalries")}>
         <span class="glyph" style="color:var(--loss);font-weight:700">⚔</span>
         <span>
           <span class="name" style="display:block">Rivalries</span>
@@ -69,7 +69,7 @@ function Settings() {
   const [msg, setMsg] = useState("");
   return html`<div class="fade-in">
     <div class="topbar">
-      <a href="#" class="iconlink" aria-label="Back">‹</a>
+      <a href="#" data-usage="back" class="iconlink" aria-label="Back">‹</a>
       <h1>Settings</h1>
     </div>
     <div class="screen">
@@ -79,6 +79,7 @@ function Settings() {
         <div class="row" style="margin-bottom:10px">
           <button
             type="button"
+            data-usage="copy-backup"
             onClick=${async () => {
               try {
                 await navigator.clipboard.writeText(store.exportJSON());
@@ -89,7 +90,7 @@ function Settings() {
               }
             }}
           >Copy backup</button>
-          <button type="button" class="ghost" onClick=${() => setShowData(!showData)}>${showData ? "Hide" : "Show"} data</button>
+          <button type="button" data-usage="show-data" class="ghost" onClick=${() => setShowData(!showData)}>${showData ? "Hide" : "Show"} data</button>
         </div>
         ${showData ? html`<textarea readonly rows="5" style="width:100%;font-family:var(--mono);font-size:11px;background:var(--ink);color:var(--chalk-dim);border:1px solid var(--line);border-radius:10px;padding:8px">${store.exportJSON()}</textarea>` : null}
       </div>
@@ -104,6 +105,7 @@ function Settings() {
         ></textarea>
         <button
           type="button"
+          data-usage="restore-backup"
           style="margin-top:8px"
           disabled=${!importText.trim()}
           onClick=${() => {
@@ -128,6 +130,8 @@ function GameScreen({ game, bump }) {
   const session = store.session(meta.id);
   const [confirmEnd, setConfirmEnd] = useState(false);
   useEffect(() => setConfirmEnd(false), [session]);
+  // usage.js times each screen; setup and the score pad share one hash, so name them. A fixed game id, never a name.
+  useEffect(() => { globalThis.Usage?.view(meta.id + (session ? "/pad" : "/setup")); }, [!!session]);
 
   // A scorekeeper propped on the table must not sleep mid-game.
   useEffect(() => {
@@ -175,19 +179,21 @@ function GameScreen({ game, bump }) {
 
   return html`<div class="fade-in">
     <div class="topbar">
-      <a href="#" class="iconlink" aria-label="Back">‹</a>
+      <a href="#" data-usage="back" class="iconlink" aria-label="Back">‹</a>
       <h1>${meta.name}</h1>
       ${session
         ? html`
             <button
               type="button"
               class="ghost"
+              data-usage="undo"
               disabled=${!store.canUndo(meta.id)}
               aria-label="Undo"
               onClick=${() => { store.undo(meta.id); bump(); }}
             >↺ Undo</button>
             <button
               type="button"
+              data-usage="end-game"
               class=${confirmEnd ? "primary" : "ghost"}
               onClick=${() => {
                 if (confirmEnd) finish(); // records the summary line in history

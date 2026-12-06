@@ -25,7 +25,7 @@ export function Setup({ onStart, history }) {
         </div>`,
       )}
     </div>
-    <button
+    <button data-usage="start-game"
       type="button"
       class="primary"
       style="width:100%"
@@ -62,13 +62,13 @@ export function Play({ state, log, dispatch, onRematch, onDone }) {
           ${makers != null
             ? html`
                 <div class="row" style="margin-top:10px">
-                  <button type="button" class=${alone ? "primary" : "ghost"} style="font-size:13px" onClick=${() => setAlone(!alone)}>
+                  <button data-usage="went-alone" type="button" class=${alone ? "primary" : "ghost"} style="font-size:13px" onClick=${() => setAlone(!alone)}>
                     Went alone
                   </button>
                 </div>
                 <div class="btngrid c2" style="margin-top:10px">
                   ${rules.RESULTS.map(
-                    (r) => html`<button type="button" onClick=${() => { dispatch({ type: "hand", makers, result: r.key, alone }); setMakers(null); setAlone(false); }}>
+                    (r) => html`<button data-usage="hand-result" type="button" onClick=${() => { dispatch({ type: "hand", makers, result: r.key, alone }); setMakers(null); setAlone(false); }}>
                       <div style="font-weight:600">${r.label}</div>
                       <div style="font-size:12px;color:var(--chalk-dim)">${r.desc} · ${r.toMakers ? "+" : "them +"}${r.pts}</div>
                     </button>`,

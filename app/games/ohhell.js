@@ -35,7 +35,7 @@ export function Setup({ onStart, roster, history }) {
           { value: "up", label: `1 up to ${maxCards}` },
           { value: "updown", label: "Up and back down" },
         ].map(
-          (o) => html`<button type="button" class=${mode === o.value ? "primary" : ""} onClick=${() => setMode(o.value)}>${o.label}</button>`,
+          (o) => html`<button data-usage="deal-mode" type="button" class=${mode === o.value ? "primary" : ""} onClick=${() => setMode(o.value)}>${o.label}</button>`,
         )}
       </div>
       <h2 style="margin-top:14px">Scoring</h2>
@@ -45,13 +45,13 @@ export function Setup({ onStart, roster, history }) {
         onChange=${setScoring}
       />
       <div class="row" style="margin-top:10px">
-        <button type="button" class=${hook ? "primary" : "ghost"} style="font-size:13px" onClick=${() => setHook(!hook)}>
+        <button data-usage="hook-rule" type="button" class=${hook ? "primary" : "ghost"} style="font-size:13px" onClick=${() => setHook(!hook)}>
           Dealer hook rule ${hook ? "on" : "off"}
         </button>
       </div>
       <p class="hint-line">Hook rule: the dealer's bid may not make total bids equal the tricks available.</p>
     </div>
-    <button
+    <button data-usage="start-game"
       type="button" class="primary" style="width:100%"
       onClick=${() => onStart({
         players: Array.from({ length: count }, (_, i) => names[i]?.trim() || `Player ${i + 1}`),
@@ -99,7 +99,7 @@ export function Play({ state, log, dispatch, onRematch, onDone }) {
             (p, i) => html`<div style="margin-bottom:10px">
               <div class="hint-line" style="margin:0 0 4px">${bidPhase ? p : `${p} · bid ${state.bids[i]}`}</div>
               <div class="row wrap">
-                ${Array.from({ length: cards + 1 }, (_, v) => html`<button
+                ${Array.from({ length: cards + 1 }, (_, v) => html`<button data-usage="entry-number"
                   type="button"
                   class=${entry[i] === v ? "primary" : ""}
                   style="min-width:42px;min-height:40px;padding:4px 0;font-size:15px"
@@ -117,7 +117,7 @@ export function Play({ state, log, dispatch, onRematch, onDone }) {
                   : `Bids total ${entrySum} of ${cards}.`
               : `Tricks total ${entrySum}; must equal ${cards}.`}
           </p>
-          <button
+          <button data-usage="confirm-entry"
             type="button" class="primary" style="width:100%"
             disabled=${bidPhase ? hooked : !trickOk}
             onClick=${() => {
@@ -125,7 +125,7 @@ export function Play({ state, log, dispatch, onRematch, onDone }) {
               setEntry(Array(n).fill(0));
             }}
           >${bidPhase ? "Lock bids" : "Score round"}</button>
-          <button type="button" class="ghost" style="width:100%;margin-top:6px;font-size:13px"
+          <button data-usage="misdeal" type="button" class="ghost" style="width:100%;margin-top:6px;font-size:13px"
             onClick=${() => dispatch({ type: "skip" })}
           >Misdeal, throw this hand in</button>
         </div>`}

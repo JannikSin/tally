@@ -14,7 +14,7 @@ export function Setup({ onStart, roster, history }) {
       <${PlayerNames} count=${4} names=${names} onChange=${setNames} roster=${roster} labels=${rules.WINDS} />
       <p class="hint-line">Scores are whatever your table plays; Tally just keeps the running count and the deal.</p>
     </div>
-    <button
+    <button data-usage="start-game"
       type="button" class="primary" style="width:100%"
       onClick=${() => onStart({ players: names.map((n, i) => n?.trim() || rules.WINDS[i]) })}
     >Start session</button>
@@ -78,16 +78,16 @@ export function Play({ state, log, dispatch, onDone }) {
             <p class="hint-line">Who won?</p>
             <div class="row wrap" style="margin-bottom:8px">
               ${state.players.map(
-                (p, i) => html`<button type="button" class=${winner === i ? "primary" : ""} style="min-height:40px;padding:6px 12px;font-size:14px"
+                (p, i) => html`<button data-usage="pick-winner" type="button" class=${winner === i ? "primary" : ""} style="min-height:40px;padding:6px 12px;font-size:14px"
                   onClick=${() => { setWinner(i); setKeepEast(i === state.east); }}>${p}</button>`,
               )}
             </div>
             <input type="number" inputmode="numeric" placeholder="Points from each player" value=${amount} onInput=${(e) => setAmount(e.target.value)} />
             <div class="row wrap" style="margin-top:8px">
-              <button type="button" class=${keepEast ? "primary" : ""} style="font-size:13px" onClick=${() => setKeepEast(!keepEast)}>East keeps the deal</button>
-              <button type="button" class=${eastDoubles ? "primary" : ""} style="font-size:13px" onClick=${() => setEastDoubles(!eastDoubles)}>East pays/wins double</button>
+              <button data-usage="east-keeps" type="button" class=${keepEast ? "primary" : ""} style="font-size:13px" onClick=${() => setKeepEast(!keepEast)}>East keeps the deal</button>
+              <button data-usage="east-doubles" type="button" class=${eastDoubles ? "primary" : ""} style="font-size:13px" onClick=${() => setEastDoubles(!eastDoubles)}>East pays/wins double</button>
             </div>
-            <button
+            <button data-usage="score-hand"
               type="button" class="primary" style="width:100%;margin-top:10px"
               disabled=${winner == null || amt <= 0}
               onClick=${() => submit(collectDeltas(), keepEast)}
@@ -96,7 +96,7 @@ export function Play({ state, log, dispatch, onDone }) {
             ${state.players.map(
               (p, i) => html`<div class="row" style="margin-bottom:8px">
                 <span style="width:80px;color:var(--chalk-dim);font-size:13px;overflow:hidden;text-overflow:ellipsis">${p}</span>
-                <button type="button" class=${signs[i] < 0 ? "" : "ghost"}
+                <button data-usage="sign-flip" type="button" class=${signs[i] < 0 ? "" : "ghost"}
                   style=${signs[i] < 0 ? "color:var(--loss);min-width:44px" : "min-width:44px"}
                   aria-label=${signs[i] < 0 ? "losing points" : "winning points"}
                   onClick=${() => { const s = signs.slice(); s[i] = -s[i]; setSigns(s); }}
@@ -111,24 +111,24 @@ export function Play({ state, log, dispatch, onDone }) {
                 ? "Balances to zero."
                 : `Off by ${freeSum > 0 ? "+" : ""}${freeSum} (fine if your rules aren't zero-sum).`}</p>
             <div class="row" style="margin-top:4px">
-              <button type="button" class=${keepEast ? "primary" : ""} style="font-size:13px" onClick=${() => setKeepEast(!keepEast)}>East keeps the deal</button>
+              <button data-usage="east-keeps" type="button" class=${keepEast ? "primary" : ""} style="font-size:13px" onClick=${() => setKeepEast(!keepEast)}>East keeps the deal</button>
             </div>
-            <button
+            <button data-usage="score-hand"
               type="button" class="primary" style="width:100%;margin-top:10px"
               disabled=${parsed.every((d) => d === 0)}
               onClick=${() => submit(parsed, keepEast)}
             >Score hand</button>`}
       <div class="row" style="margin-top:10px">
-        <button type="button" class="ghost grow" style="font-size:13px"
+        <button data-usage="draw-keep" type="button" class="ghost grow" style="font-size:13px"
           onClick=${() => { dispatch({ type: "draw", keepEast: true }); }}
         >Draw: East keeps deal</button>
-        <button type="button" class="ghost grow" style="font-size:13px"
+        <button data-usage="draw-pass" type="button" class="ghost grow" style="font-size:13px"
           onClick=${() => { dispatch({ type: "draw", keepEast: false }); }}
         >Draw: pass the deal</button>
       </div>
     </div>
     <div class="card"><h2>Hands</h2><${LogList} lines=${log} /></div>
-    <button type="button" class=${confirmDone ? "primary" : ""} style="width:100%"
+    <button data-usage="finish-session" type="button" class=${confirmDone ? "primary" : ""} style="width:100%"
       onClick=${() => {
         if (confirmDone) onDone(); // ends the session: same two-tap guard as the shell's ✕
         else { setConfirmDone(true); setTimeout(() => setConfirmDone(false), 3500); }

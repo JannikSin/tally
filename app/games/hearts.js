@@ -36,7 +36,7 @@ export function Setup({ onStart, roster, history }) {
         someone reaches ${target}; a tie at the bottom plays on.
       </p>
     </div>
-    <button
+    <button data-usage="start-game"
       type="button" class="primary" style="width:100%"
       onClick=${() => onStart({ players: Array.from({ length: count }, (_, i) => names[i]?.trim() || `Player ${i + 1}`), target })}
     >Deal the first hand</button>
@@ -140,7 +140,7 @@ export function Play({ state, dispatch, onRematch, onDone, onUndo, canUndo }) {
               <span class="hint-line grow" style="margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
                 ${p}${i === dealer ? " ●" : ""}
               </span>
-              <button
+              <button data-usage="heart-fewer"
                 type="button"
                 style="min-width:44px;min-height:44px;font-size:20px"
                 aria-label=${`${p}: one heart fewer`}
@@ -155,14 +155,14 @@ export function Play({ state, dispatch, onRematch, onDone, onUndo, canUndo }) {
                 value=${hearts[i]}
                 onInput=${(e) => setHeart(i, e.target.value)}
               />
-              <button
+              <button data-usage="heart-more"
                 type="button"
                 style="min-width:44px;min-height:44px;font-size:20px"
                 aria-label=${`${p}: one heart more`}
                 disabled=${taken[i] >= room}
                 onClick=${() => setHeart(i, taken[i] + 1)}
               >+</button>
-              <button
+              <button data-usage="queen"
                 type="button"
                 class=${queen === i ? "primary" : ""}
                 style="min-height:44px;padding:4px 10px;font-size:13px"
@@ -184,14 +184,14 @@ export function Play({ state, dispatch, onRematch, onDone, onUndo, canUndo }) {
                 : html`<span class="warn">Hearts ${heartsIn} of 13${queen == null ? " · the queen is still loose" : ""}.</span>`}
           </p>
           <div class="row" style="margin-top:12px">
-            <button
+            <button data-usage="undo-hand"
               type="button" class="ghost" style="font-size:13px;min-height:44px"
               disabled=${!canUndo && heartsIn === 0 && queen == null}
               onClick=${undo}
             >↺ Undo</button>
-            <button type="button" class="primary grow" disabled=${!complete} onClick=${score}>Score hand</button>
+            <button data-usage="score-hand" type="button" class="primary grow" disabled=${!complete} onClick=${score}>Score hand</button>
           </div>
-          <button
+          <button data-usage="misdeal"
             type="button" class="ghost" style="width:100%;margin-top:6px;font-size:13px"
             onClick=${() => { dispatch({ type: "misdeal" }); clear(); }}
           >Misdeal, throw this hand in</button>
